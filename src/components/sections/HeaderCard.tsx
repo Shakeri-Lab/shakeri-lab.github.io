@@ -32,7 +32,7 @@ export function HeaderCard({ theme, onToggleTheme }: HeaderCardProps) {
           </div>
 
           <p className="mb-6 max-w-md text-center text-sm text-[var(--muted)]">
-            <strong>Principled Mathematics. Rigorous AI. Clinical Reality.</strong> Bridging dynamical systems theory and the artificial pancreas to transform human health.
+            <strong>Principled Mathematics. Rigorous AI. Clinical Reality.</strong> Bridging dynamical systems theory and the artificial pancreas to treat and cure diabetes.
           </p>
 
           <Link

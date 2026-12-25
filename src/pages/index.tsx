@@ -27,6 +27,7 @@ const organizationSchema = {
     "Artificial pancreas",
     "Automated insulin delivery",
     "Continuous glucose monitoring",
+    "Continuous ketone monitoring",
     "Dynamical systems",
   ],
   address: {

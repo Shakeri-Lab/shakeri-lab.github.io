@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 // Evergreen descriptions of the lab's research, ordered from theory to clinic.
@@ -31,7 +32,7 @@ const projects = [
     title: "Generative Modeling & Complex Systems",
     description: (
       <>
-        Using techniques such as stochastic flow matching, non-Markovian processes, and diffusion models, we model interdependent systems from molecular pathways to population-level epidemics&mdash;creating digital twins for in silico trials and stress-testing clinical policies.
+        Using techniques such as stochastic flow matching, non-Markovian processes, and diffusion models, we model complex, interdependent physiology&mdash;creating digital twins of people with diabetes for in silico trials and for stress-testing treatment policies before they reach the clinic.
       </>
     ),
   },
@@ -39,7 +40,7 @@ const projects = [
     title: "Clinical Research & Translation",
     description: (
       <>
-        Our algorithms are built to leave the lab. Working with clinicians at the Center for Diabetes Technology, we take them into clinical studies of automated insulin delivery and develop tools for detecting diabetes earlier from continuous glucose monitoring (CGM). What we learn in the clinic comes back to the whiteboard.
+        Our algorithms are built to leave the lab. Working with clinicians at the Center for Diabetes Technology, we take them into clinical studies of automated insulin delivery, study how continuous ketone monitoring can make insulin pumps safer, and develop tools for detecting diabetes earlier from continuous glucose monitoring (CGM). What we learn in the clinic comes back to the whiteboard.
       </>
     ),
   },
@@ -69,10 +70,17 @@ export function ProjectsCard() {
           <div className="space-y-2 text-sm text-[var(--muted)]">
             <p><strong>The Architect</strong>: adapts Transformers, Attention, and LLM ideas to time-series and understands why they work.</p>
             <p><strong>The Theorist</strong>: brings dynamical systems, control, or operator theory to clinical data.</p>
-            <p><strong>The Modeler</strong>: uses generative AI or epidemiological modeling to simulate complex, interdependent processes that inform public health and patient care.</p>
+            <p><strong>The Modeler</strong>: uses generative AI and simulation to build digital twins of complex, interdependent physiology that inform diabetes care.</p>
           </div>
           <p className="text-sm text-[var(--muted)]">
-            If you want to pair rigorous theory with real-world deployment, we&apos;d love to hear from you.
+            If you want to pair rigorous theory with real-world deployment, we&apos;d love to hear from you. Email Heman Shakeri at{" "}
+            <Link
+              href="mailto:hs9hd@virginia.edu"
+              className="font-medium text-[var(--link)] underline underline-offset-2 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+            >
+              hs9hd@virginia.edu
+            </Link>
+            .
           </p>
         </div>
       </CardContent>

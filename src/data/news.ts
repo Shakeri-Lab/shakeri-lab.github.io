@@ -204,7 +204,7 @@ export const news: NewsItem[] = [
       url: "https://github.com/Shakeri-Lab/girth"
     }, {
       text: "Code: loop modulus",
-      url: "https://github.com/Shakeri-Lab/loop-modulus"
+      url: "https://github.com/Shakeri-Lab/loop_modulus"
     }]
   },
   {
@@ -472,7 +472,7 @@ export const news: NewsItem[] = [
     content: "Our paper 'A Simple Model of Cortical Intraregional Metastability' is available on bioRxiv.",
     links: [{
       text: "Read on bioRxiv",
-      url: "https://www.biorxiv.org/content/10.1101/2022.09"
+      url: "https://www.biorxiv.org/content/10.1101/2022.09.28.509893"
     }]
   },
 

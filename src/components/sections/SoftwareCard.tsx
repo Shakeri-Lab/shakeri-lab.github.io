@@ -12,6 +12,38 @@ export function SoftwareCard() {
       </CardHeader>
       <CardContent className="space-y-3">
         <h3 className="font-semibold text-[var(--muted-strong)]">
+          Blood Glucose Forecasting Benchmark
+        </h3>
+        <p className="text-sm leading-relaxed text-[var(--muted)]">
+          Test a glucose forecaster on the decisions it has to support: warning of
+          hypoglycemia in time, and predicting how glucose responds to insulin.
+          Includes baseline models, evaluation code, and a paired simulator dataset.
+        </p>
+        <p className="text-sm leading-relaxed text-[var(--muted)]">
+          Software accompanying &ldquo;From Prediction to Practice: A Task-Aware Evaluation
+          Framework for Blood Glucose Forecasting&rdquo; by Alireza Namazi and Heman Shakeri
+          in the <em>Proceedings of Machine Learning for Health</em>.
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-1">
+          <Link
+            href="https://github.com/Shakeri-Lab/benchmark-ml4h2026"
+            className={linkClassName}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source code and data →
+          </Link>
+          <Link
+            href="https://openreview.net/forum?id=FTwYL20mPf"
+            className={linkClassName}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Read the paper →
+          </Link>
+        </div>
+
+        <h3 className="border-t border-[var(--border)] pt-6 font-semibold text-[var(--muted-strong)]">
           Dengue Control Scheduler (Aedes Control)
         </h3>
         <p className="text-sm leading-relaxed text-[var(--muted)]">

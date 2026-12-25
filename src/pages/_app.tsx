@@ -1,17 +1,19 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
-import { Inter, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 
-const bodyFont = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+// Fonts come from npm packages, not next/font/google: that loader downloads from
+// Google Fonts on every build, and a bad response there blocks publishing.
+const bodyFont = localFont({
+  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
+  weight: "400 600",
   variable: "--font-body",
   display: "swap",
 });
 
-const headingFont = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+const headingFont = localFont({
+  src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+  weight: "500 700",
   variable: "--font-heading",
   display: "swap",
 });

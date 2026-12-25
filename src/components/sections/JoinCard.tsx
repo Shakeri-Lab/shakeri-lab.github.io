@@ -9,19 +9,23 @@ export function JoinCard() {
         <CardTitle className="text-base">Join Our Team</CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 text-sm text-[var(--muted)]">
-        <p>
-          We are looking for PhD students and postdocs in machine learning and control who want their mathematics to reach people with diabetes.
+        <p className="text-base font-medium leading-snug text-[var(--muted-strong)]">
+          Prove it on a whiteboard. Test it in a clinical trial.
         </p>
+        <p>
+          We want outstanding PhD students and postdocs in machine learning and control. We work with the UVA Center for Diabetes Technology, one of the few places in the world where neural networks have controlled insulin delivery in people.
+        </p>
+        <p>Which of these problems is yours?</p>
         <div className="space-y-2">
-          <p><strong>The Architect</strong>: You adapt Transformers and language-model ideas to glucose data and ask why they work.</p>
-          <p><strong>The Theorist</strong>: You bring dynamical systems, control, or operator theory to insulin delivery that has to be safe.</p>
-          <p><strong>The Modeler</strong>: You build digital twins with generative AI and simulation, so treatments can be tested before they reach the clinic.</p>
+          <p><strong>The Architect</strong>: Why do Transformers overlook insulin when they forecast glucose, and how do we fix it?</p>
+          <p><strong>The Theorist</strong>: How do you guarantee safety when insulin acts for hours and the body changes every day?</p>
+          <p><strong>The Modeler</strong>: Can a digital twin tell us what a different dose would have done?</p>
         </div>
         <p>
-          We work with clinicians at the UVA Center for Diabetes Technology, so your ideas can go from a proof to a clinical study.
+          Our work appears in venues from ICML and IEEE CDC to <em>npj Digital Medicine</em>.
         </p>
         <p>
-          Send your CV and a few lines about a problem you want to work on.
+          We welcome applicants from around the world. Send your CV and a few lines about the problem you want to solve.
         </p>
         <Link
           href="mailto:hs9hd@virginia.edu"

@@ -94,7 +94,7 @@ test("research cards keep their order and news fills the desktop column", async 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   expect(await page.locator(".lab-research h2").allTextContents()).toEqual([
-    "Research Overview", "Research Areas", "Research Software",
+    "Research Overview", "What AI Cannot Replace", "Research Areas", "Research Software",
   ]);
   expect(await page.locator("h1").count()).toBe(1);
   const bottom = async (selector: string) => {

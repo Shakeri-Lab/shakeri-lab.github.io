@@ -30,9 +30,9 @@ News items are stored in `src/data/news.ts`. Add new items in this format:
 ### Updating Research Text
 The research text in the middle column is written to stay unchanged from month to month.
 The overview is in `src/components/sections/ResearchCard.tsx`, the research areas are in
-`ProjectsCard.tsx`, and the "Join Our Team" text is in `JoinCard.tsx`. Keep papers, talks,
-and grants out of these files: announce them in `src/data/news.ts` instead, which is the only
-file routine updates need to touch.
+`ProjectsCard.tsx`, "What AI Cannot Replace" is in `BeyondAiCard.tsx`, and the "Join Our
+Team" text is in `JoinCard.tsx`. Keep papers, talks, and grants out of these files: announce
+them in `src/data/news.ts` instead, which is the only file routine updates need to touch.
 
 ### Updating Team Members
 Team information is stored in `src/data/team.ts`. Update members in this format:

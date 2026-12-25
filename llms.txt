@@ -1,0 +1,28 @@
+# Shakeri Lab
+
+> University of Virginia research lab whose work runs from deep learning theory and control theory to clinical research, all focused on treating and curing diabetes. The lab operates between the UVA School of Data Science and the UVA Center for Diabetes Technology, and recruits PhD students and postdocs with machine learning and control backgrounds.
+
+## Primary pages
+
+- Lab website, including current news, papers, and grants: https://shakeri-lab.github.io/
+- Free deep learning course: https://shakeri-lab.github.io/dl-course-site/
+- GitHub organization: https://github.com/Shakeri-Lab
+- Google Scholar: https://scholar.google.com/citations?user=zFIIhGMAAAAJ
+- UVA Center for Diabetes Technology, Data Science Lab: https://med.virginia.edu/diabetes-technology/leadership/data-science-lab/
+
+## Research software
+
+- Blood Glucose Forecasting Benchmark: https://github.com/Shakeri-Lab/benchmark-ml4h2026
+  Code and data for evaluating glucose forecasters on hypoglycemia warning and insulin response.
+- Dengue Control Scheduler (Aedes Control): https://shakeri-lab.github.io/dengue-control-scheduler/
+  Browser interface for comparing mosquito-control schedules using temperature-driven relative dengue transmission risk.
+- Source code and desktop application: https://github.com/Shakeri-Lab/dengue-control-scheduler
+- Accompanying paper, Optimal scheduling of dengue vector control: https://doi.org/10.1016/j.jtbi.2026.112617
+
+## Research areas
+
+- Deep learning and foundation models for physiological time series
+- Learning-based control and the artificial pancreas
+- Operator-theoretic machine learning
+- Generative modeling of complex dynamical systems
+- Clinical research and translation in diabetes technology, including continuous glucose and ketone monitoring

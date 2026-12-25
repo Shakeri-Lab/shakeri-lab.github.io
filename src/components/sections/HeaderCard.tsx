@@ -15,8 +15,19 @@ export function HeaderCard({ theme, onToggleTheme }: HeaderCardProps) {
     "group mb-5 grid min-h-11 w-full max-w-xs grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 rounded-2xl border border-[var(--link)] bg-[var(--surface)] px-3 py-3 text-left text-sm font-semibold text-[var(--link)] transition-colors hover:bg-[var(--link)] hover:text-[var(--surface-elevated)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-elevated)]";
 
   return (
-    <Card className="bg-[var(--surface-elevated)]">
+    <Card className="relative bg-[var(--surface-elevated)]">
       <CardContent className="pt-5 sm:pt-6">
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className={`${iconClassName} absolute right-2 top-2`}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+        >
+          {theme === "dark" ?
+            <Sun className="h-5 w-5 text-amber-400" /> :
+            <Moon className="h-5 w-5 text-[var(--muted)]" />
+          }
+        </button>
         <div className="flex flex-col items-center">
           <h1 className="mb-4 text-2xl font-bold tracking-tight">Shakeri Lab</h1>
 
@@ -50,7 +61,7 @@ export function HeaderCard({ theme, onToggleTheme }: HeaderCardProps) {
             <ArrowUpRight className="col-start-3 row-span-2 row-start-1 h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 
-          <div className="flex w-full flex-wrap items-center justify-center gap-1 pt-1 sm:gap-2">
+          <div className="flex w-full flex-wrap items-center justify-center pt-1">
             <Link
               href="mailto:hs9hd@virginia.edu"
               className={iconClassName}
@@ -99,16 +110,6 @@ export function HeaderCard({ theme, onToggleTheme }: HeaderCardProps) {
               <Building2 className="h-5 w-5" />
               <span className="sr-only">UVA Center for Diabetes Technology</span>
             </Link>
-            <button
-              onClick={onToggleTheme}
-              className={`${iconClassName} hover:bg-[var(--surface)]`}
-              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            >
-              {theme === "dark" ?
-                <Sun className="h-5 w-5 text-amber-400" /> :
-                <Moon className="h-5 w-5 text-[var(--muted)]" />
-              }
-            </button>
           </div>
         </div>
       </CardContent>

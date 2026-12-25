@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 // Evergreen descriptions of the lab's research, ordered from theory to clinic.
@@ -16,7 +15,7 @@ const projects = [
     title: "Learning-Based Control & The Artificial Pancreas",
     description: (
       <>
-        Within the Center for Diabetes Technology, we move beyond PID toward personalized, adaptive closed-loop control&mdash;including Model Predictive Control, Active Learning, and safety-critical Reinforcement Learning&mdash;that safely navigates nonlinear, time-varying metabolic dynamics in real time.
+        Within the Center for Diabetes Technology, we move beyond PID toward personalized, adaptive closed-loop control&#8288;&mdash;including Model Predictive Control, Active Learning, and safety-critical Reinforcement Learning&#8288;&mdash;that safely navigates nonlinear, time-varying metabolic dynamics in real time.
       </>
     ),
   },
@@ -32,7 +31,7 @@ const projects = [
     title: "Generative Modeling & Complex Systems",
     description: (
       <>
-        Using techniques such as stochastic flow matching, non-Markovian processes, and diffusion models, we model complex, interdependent physiology&mdash;creating digital twins of people with diabetes for in silico trials and for stress-testing treatment policies before they reach the clinic.
+        Using techniques such as stochastic flow matching, non-Markovian processes, and diffusion models, we model complex, interdependent physiology&#8288;&mdash;creating digital twins of people with diabetes for in silico trials and for stress-testing treatment policies before they reach the clinic.
       </>
     ),
   },
@@ -52,37 +51,13 @@ export function ProjectsCard() {
       <CardHeader>
         <CardTitle>Research Areas</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-8">
-        <div className="space-y-8">
-          {projects.map((project, index) => (
-            <div key={index}>
-              <h3 className="mb-2 font-semibold text-[var(--muted-strong)]">{project.title}</h3>
-              <p className="text-sm leading-relaxed text-[var(--muted)]">{project.description}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="space-y-4 border-t border-[var(--border)] pt-6">
-          <h3 className="font-semibold text-[var(--muted-strong)]">Join Our Team</h3>
-          <p className="text-sm text-[var(--muted)]">
-            We are recruiting PhD students and postdocs with machine learning and control backgrounds who are excited to bridge hard mathematics with applied clinical impact.
-          </p>
-          <div className="space-y-2 text-sm text-[var(--muted)]">
-            <p><strong>The Architect</strong>: adapts Transformers, Attention, and LLM ideas to time-series and understands why they work.</p>
-            <p><strong>The Theorist</strong>: brings dynamical systems, control, or operator theory to clinical data.</p>
-            <p><strong>The Modeler</strong>: uses generative AI and simulation to build digital twins of complex, interdependent physiology that inform diabetes care.</p>
+      <CardContent className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
+        {projects.map((project) => (
+          <div key={project.title} className="space-y-2 sm:row-span-2 sm:grid sm:grid-rows-subgrid sm:gap-y-2 sm:space-y-0 sm:[&:last-child:nth-child(odd)]:col-span-2">
+            <h3 className="self-end font-semibold leading-snug text-[var(--muted-strong)]">{project.title}</h3>
+            <p className="text-sm leading-relaxed text-[var(--muted)]">{project.description}</p>
           </div>
-          <p className="text-sm text-[var(--muted)]">
-            If you want to pair rigorous theory with real-world deployment, we&apos;d love to hear from you. Email Heman Shakeri at{" "}
-            <Link
-              href="mailto:hs9hd@virginia.edu"
-              className="font-medium text-[var(--link)] underline underline-offset-2 focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
-            >
-              hs9hd@virginia.edu
-            </Link>
-            .
-          </p>
-        </div>
+        ))}
       </CardContent>
     </Card>
   );

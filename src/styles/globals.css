@@ -11,6 +11,7 @@
   --muted: #4c5d7c;
   --muted-strong: #2e4366;
   --link: #1f5ee3;
+  --on-link: #ffffff;
   --focus-ring: #4b79ea;
   --body-gradient: radial-gradient(
     circle at 10% 0%,
@@ -30,6 +31,7 @@
   --muted: #b4c5e2;
   --muted-strong: #d5e2f8;
   --link: #91b8ff;
+  --on-link: #050d1d;
   --focus-ring: #a4c4ff;
   --body-gradient: radial-gradient(
     circle at 12% -4%,

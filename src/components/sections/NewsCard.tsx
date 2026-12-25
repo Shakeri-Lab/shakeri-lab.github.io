@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { motion } from "framer-motion";
 import { news } from "@/data/news";
 import type { NewsItem } from "@/types";
 
-function NewsEntry({ item, index }: { item: NewsItem; index: number }) {
+// Phones and tablets start with this many items. The desktop panel scrolls through all of them.
+const INITIAL_ITEMS = 6;
+
+function NewsEntry({ item, hidden }: { item: NewsItem; hidden: boolean }) {
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const contentRef = useRef<HTMLParagraphElement>(null);
@@ -26,13 +28,8 @@ function NewsEntry({ item, index }: { item: NewsItem; index: number }) {
   const canToggle = overflows || expanded || Boolean(item.image);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: Math.min(index, 8) * 0.1 }}
-      className="border-b border-[var(--border)] pb-4 last:border-0"
-    >
-      <p className="text-xs text-[var(--muted)] opacity-80">{item.date}</p>
+    <div className={`border-b border-[var(--border)] pb-4 last:border-0 ${hidden ? "hidden xl:block" : ""}`}>
+      <p className="text-xs text-[var(--muted)]">{item.date}</p>
       <h3 className="text-sm font-semibold text-[var(--muted-strong)]">{item.title}</h3>
 
       <p
@@ -80,11 +77,13 @@ function NewsEntry({ item, index }: { item: NewsItem; index: number }) {
           ))}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
 
 export function NewsCard() {
+  const [showAll, setShowAll] = useState(false);
+
   return (
     <Card className="xl:absolute xl:inset-0 xl:flex xl:flex-col">
       <CardHeader>
@@ -95,32 +94,27 @@ export function NewsCard() {
           role="region"
           aria-label="Lab news"
           tabIndex={0}
-          className="space-y-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] xl:min-h-0 xl:flex-1 xl:overflow-y-auto xl:pr-2 xl:pb-16 xl:scrollbar-thin"
+          className="grid content-start gap-x-8 gap-y-4 rounded sm:grid-cols-2 xl:grid-cols-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] xl:min-h-0 xl:flex-1 xl:overflow-y-auto xl:pr-2 xl:pb-16 xl:scrollbar-thin"
         >
           {news.map((item, index) => (
-            <NewsEntry key={index} item={item} index={index} />
+            <NewsEntry key={index} item={item} hidden={!showAll && index >= INITIAL_ITEMS} />
           ))}
         </div>
 
-        {/* Scroll indicator */}
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 right-0 hidden h-16 items-end justify-center bg-gradient-to-t from-[var(--surface)] to-transparent pb-2 xl:flex">
-          <motion.div
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="flex items-center gap-1 text-sm text-[var(--muted)]"
+        {news.length > INITIAL_ITEMS && (
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className="mt-4 min-h-11 w-full rounded-2xl border border-[var(--link)] px-4 text-sm font-semibold text-[var(--link)] transition-colors hover:bg-[var(--link)] hover:text-[var(--on-link)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)] xl:hidden"
           >
-            Scroll for more
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              strokeWidth="2"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-            </svg>
-          </motion.div>
+            {showAll ? "Show latest news only" : `Show all ${news.length} news items`}
+          </button>
+        )}
+
+        {/* Scroll indicator */}
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 right-0 hidden h-20 items-end justify-center rounded-b-xl bg-gradient-to-t from-[var(--surface)] from-45% to-transparent pb-2 text-sm text-[var(--muted)] xl:flex">
+          Scroll for more ↓
         </div>
       </CardContent>
     </Card>

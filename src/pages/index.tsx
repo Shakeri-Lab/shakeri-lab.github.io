@@ -6,6 +6,7 @@ import {
   VideoCard,
   ResearchCard,
   ProjectsCard,
+  JoinCard,
   NewsCard,
   SoftwareCard,
 } from "@/components/sections";
@@ -121,6 +122,7 @@ export default function Home() {
             </div>
 
             <div className="lab-team min-w-0 space-y-6">
+              <JoinCard />
               <TeamCard />
               <VideoCard />
             </div>

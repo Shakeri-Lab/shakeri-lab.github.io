@@ -29,8 +29,8 @@ News items are stored in `src/data/news.ts`. Add new items in this format:
 
 ### Updating Research Text
 The research text in the middle column is written to stay unchanged from month to month.
-The overview is in `src/components/sections/ResearchCard.tsx`; the research areas and the
-"Join Our Team" text are in `src/components/sections/ProjectsCard.tsx`. Keep papers, talks,
+The overview is in `src/components/sections/ResearchCard.tsx`, the research areas are in
+`ProjectsCard.tsx`, and the "Join Our Team" text is in `JoinCard.tsx`. Keep papers, talks,
 and grants out of these files: announce them in `src/data/news.ts` instead, which is the only
 file routine updates need to touch.
 
@@ -99,8 +99,9 @@ The site will be available at [http://localhost:3000](http://localhost:3000)
 
 The homepage uses a fluid container: one column below 56rem, two columns up to
 80rem, and three columns above that. Research follows the introduction in the
-mobile reading order. News scrolls with the page except in the desktop sidebar,
-where the news list fills the height of the tallest column.
+mobile reading order. Phones and tablets show the latest six news items with a
+button for the rest; the desktop sidebar scrolls through all of them and fills the
+height of the tallest column.
 
 Run the browser regression suite before changing layout or breakpoints:
 

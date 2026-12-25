@@ -97,9 +97,12 @@ test("research cards keep their order and news fills the desktop column", async 
     "Research Overview", "Research Areas", "Research Software",
   ]);
   expect(await page.locator("h1").count()).toBe(1);
-  const research = (await page.locator(".lab-research").boundingBox())!;
-  const news = (await page.locator(".lab-news").boundingBox())!;
-  expect(Math.abs(research.y + research.height - (news.y + news.height))).toBeLessThan(1);
+  const bottom = async (selector: string) => {
+    const box = (await page.locator(selector).boundingBox())!;
+    return box.y + box.height;
+  };
+  const tallest = Math.max(await bottom(".lab-research"), await bottom(".lab-team"));
+  expect(Math.abs(await bottom(".lab-news") - tallest)).toBeLessThan(1);
 });
 
 test("news expansion survives desktop-to-phone resizing", async ({ page }) => {
@@ -122,6 +125,27 @@ test("news expansion survives desktop-to-phone resizing", async ({ page }) => {
   const lastLink = news.getByRole("link").last();
   await lastLink.focus();
   await expect(lastLink).toBeInViewport();
+});
+
+test("phones start with the latest news and can show all of it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const entries = page.getByRole("region", { name: "Lab news" }).locator(":scope > div");
+  const total = await entries.count();
+  await expect(entries.filter({ visible: true })).toHaveCount(6);
+  await page.getByRole("button", { name: `Show all ${total} news items` }).click();
+  await expect(entries.filter({ visible: true })).toHaveCount(total);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(page.getByRole("button", { name: /latest news only/ })).toBeHidden();
+});
+
+test("dark theme applies before the page is interactive", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: true, colorScheme: "dark" });
+  const page = await context.newPage();
+  await page.route("**/_next/**/*.js", route => route.abort());
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await context.close();
 });
 
 test.describe("touch browsers", () => {

@@ -15,11 +15,11 @@ export function JoinCard() {
         <p>
           We want outstanding PhD students and postdocs in machine learning and control. We work with the UVA Center for Diabetes Technology, one of the few places in the world where neural networks have controlled insulin delivery in people.
         </p>
-        <p>Which of these problems is yours?</p>
+        <p>Choose your challenge:</p>
         <div className="space-y-2">
-          <p><strong>The Architect</strong>: Why do Transformers overlook insulin when they forecast glucose, and how do we fix it?</p>
-          <p><strong>The Theorist</strong>: How do you guarantee safety when insulin acts for hours and the body changes every day?</p>
-          <p><strong>The Modeler</strong>: Can a digital twin tell us what a different dose would have done?</p>
+          <p><strong>The Architect</strong>: Build foundation models that learn how the human body responds to food, insulin, and exercise.</p>
+          <p><strong>The Theorist</strong>: Prove when a learning algorithm can be trusted with a person&apos;s life.</p>
+          <p><strong>The Modeler</strong>: Create digital twins of people with diabetes, so a new treatment meets the twin before the patient.</p>
         </div>
         <p>
           Our work appears in venues from ICML and IEEE CDC to <em>npj Digital Medicine</em>.

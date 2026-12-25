@@ -16,14 +16,18 @@ function newsDateKey(label: string): number {
 
 export const news: NewsItem[] = [
   {
-    date: "November 18, 2026",
-    title: "Launchpad Foundation Awards $200,000 for Continuous Ketone Monitoring",
-    content: "The Launchpad Foundation awarded $200,000 for a project led by Dr. Heman Shakeri as principal investigator: \"Continuous ketone monitoring in children and young adults on insulin pumps: the evidence base for a Ketone-Aware Safety Supervisor (KASS).\""
+    date: "December 20, 2026",
+    title: "AI Insulin Delivery Study Published in npj Digital Medicine",
+    content: "'A two-week home feasibility study of fully automated artificial intelligence insulin delivery in type 1 diabetes,' co-authored by Dr. Heman Shakeri, has been published in npj Digital Medicine. The research examines the feasibility of fully automated AI insulin delivery for people with type 1 diabetes during a two-week study at home.",
+    links: [{
+      text: "Read the paper",
+      url: "https://www.nature.com/articles/s41746-026-03574-6"
+    }]
   },
   {
-    date: "November 13, 2026",
-    title: "Nature Journal Accepts AI Insulin Delivery Study",
-    content: "A paper co-authored by Dr. Heman Shakeri has been accepted for publication in npj Digital Medicine. The research examines the feasibility of fully automated AI insulin delivery for people with type 1 diabetes during a two-week study at home."
+    date: "November 18, 2026",
+    title: "LaunchPad Awards $200,000 for Continuous Ketone Monitoring",
+    content: "The UVA LaunchPad program awarded $200,000 for a project led by Dr. Heman Shakeri as principal investigator: \"Continuous ketone monitoring in children and young adults on insulin pumps: the evidence base for a Ketone-Aware Safety Supervisor (KASS).\""
   },
   {
     date: "October 27, 2026",
@@ -190,7 +194,7 @@ export const news: NewsItem[] = [
   {
     date: "December 2025",
     title: "Funding for Home-Based CGM Screening Test",
-    content: "We received $100,000 to build a home-based CGM screening test for early detection of Type 1 diabetes progression. Dr. Shakeri will co-PI with Leon S. Farhi and Mark DeBoer to develop algorithms, engage FDA pre-submission, and initiate industry partnerships with CGM manufacturers to identify candidates for disease-modifying therapies like Teplizumab before clinical diagnosis."
+    content: "We received $100,000 in LaunchPad funding to build a home-based CGM screening test for early detection of Type 1 diabetes progression. Dr. Shakeri will co-PI with Leon S. Farhi and Mark DeBoer to develop algorithms, engage FDA pre-submission, and initiate industry partnerships with CGM manufacturers to identify candidates for disease-modifying therapies like Teplizumab before clinical diagnosis."
   },
   {
     date: "November 30, 2025",

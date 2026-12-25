@@ -10,15 +10,18 @@ export function JoinCard() {
       </CardHeader>
       <CardContent className="space-y-3 text-sm text-[var(--muted)]">
         <p>
-          We are recruiting PhD students and postdocs with machine learning and control backgrounds who are excited to bridge hard mathematics with applied clinical impact.
+          We are looking for PhD students and postdocs in machine learning and control who want their mathematics to reach people with diabetes.
         </p>
         <div className="space-y-2">
-          <p><strong>The Architect</strong>: adapts Transformers, Attention, and LLM ideas to time-series and understands why they work.</p>
-          <p><strong>The Theorist</strong>: brings dynamical systems, control, or operator theory to clinical data.</p>
-          <p><strong>The Modeler</strong>: uses generative AI and simulation to build digital twins of complex, interdependent physiology that inform diabetes care.</p>
+          <p><strong>The Architect</strong>: You adapt Transformers and language-model ideas to glucose data and ask why they work.</p>
+          <p><strong>The Theorist</strong>: You bring dynamical systems, control, or operator theory to insulin delivery that has to be safe.</p>
+          <p><strong>The Modeler</strong>: You build digital twins with generative AI and simulation, so treatments can be tested before they reach the clinic.</p>
         </div>
         <p>
-          If you want to pair rigorous theory with real-world deployment, we&apos;d love to hear from you.
+          We work with clinicians at the UVA Center for Diabetes Technology, so your ideas can go from a proof to a clinical study.
+        </p>
+        <p>
+          Send your CV and a few lines about a problem you want to work on.
         </p>
         <Link
           href="mailto:hs9hd@virginia.edu"

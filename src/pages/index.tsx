@@ -122,8 +122,8 @@ export default function Home() {
             </div>
 
             <div className="lab-team min-w-0 space-y-6">
-              <JoinCard />
               <TeamCard />
+              <JoinCard />
               <VideoCard />
             </div>
 
